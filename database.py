@@ -155,6 +155,3 @@ def buscar_tarefa(idtarefa):
     finally: 
         cursor.close()
         conexao.close()
-    
-     
-
