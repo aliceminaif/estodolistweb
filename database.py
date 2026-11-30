@@ -93,7 +93,7 @@ def concluir_tarefa(idtarefa):
             cursor.close()
             conexao.close()
 
-def alterar_tarefa(idTarefa):
+def alterar_tarefa(idTarefa, nome_tarefa, descricao, prioridade, categoria, data_prazo):
     conexao, cursor = conectar()
     if conexao is None :
         return False

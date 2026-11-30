@@ -180,7 +180,7 @@ def editar(idtarefa):
     if erros:
         return render_template("formulario.html", categorias=CATEGORIAS, dados=request.form, erros=erros)
 
-    if alterar_tarefa(idtarefa, nome_tarefa, descricao, categoria, data_prazo, prioridade):
+    if alterar_tarefa(idtarefa, nome_tarefa, descricao, prioridade,  categoria, data_prazo ):
         flash("Tarefa atualizada.")
     else:
         flash("Não foi possível atualizar a tarefa.")
