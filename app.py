@@ -78,7 +78,7 @@ def login():
 @app.route("/logout")
 def logout():
     session.clear()  # Limpa os dados da sessão
-
+    flash("Você saiu da sua conta.")
     return redirect("/login")
 
 
@@ -186,6 +186,7 @@ def editar(idtarefa):
         flash("Não foi possível atualizar a tarefa.")
     return redirect("/")
 
+# passo 3: proteger as rotas aqui
 
 if __name__ == "__main__":
     # Executa o servidor quando este arquivo é iniciado diretamente
