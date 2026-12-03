@@ -93,6 +93,25 @@ def concluir_tarefa(idtarefa):
             cursor.close()
             conexao.close()
 
+def reabrir_tarefa(idtarefa):
+    conexao, cursor = conectar()
+    if conexao is None :
+             return False
+    try:
+             sql = "UPDATE tarefa SET status = 'Reabrir' WHERE idTarefa = %s"
+             cursor.execute(sql,(idtarefa,))
+             conexao.commit()
+             return True
+     
+    except Error as erro: #se der erro
+                 print(f"ERRO! Falha ao listar as terefas: {erro}")
+                 return[] #retorna lista vazia em caso de erro
+         
+    finally: #finalize sempre
+                 cursor.close()
+                 conexao.close()
+     
+
 def alterar_tarefa(idTarefa, nome_tarefa, descricao, prioridade, categoria, data_prazo):
     conexao, cursor = conectar()
     if conexao is None :

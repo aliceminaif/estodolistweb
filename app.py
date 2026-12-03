@@ -1,6 +1,6 @@
 
 from flask import Flask, render_template, request, session, redirect, flash
-from database import (consultar_tarefa, inserir_tarefa, buscar_tarefa, concluir_tarefa, alterar_tarefa, apagar_tarefa)
+from database import (consultar_tarefa, inserir_tarefa, buscar_tarefa, concluir_tarefa, alterar_tarefa, apagar_tarefa, reabrir_tarefa)
 from datetime import date
 
 app = Flask(__name__)
@@ -144,6 +144,18 @@ def concluir(idtarefa):
     else: 
         flash("Não foi possível concluir a tarefa.")
     return redirect("/")
+
+@app.route("/reabrir/<int:idtarefa>", methods=["POST"])
+def reabrir(idtarefa):
+    tarefa = buscar_tarefa(idtarefa)
+    if tarefa is None or tarefa["status"] == "Reabrir":
+        flash("A tarefa ja esta aberta!")
+    elif reabrir_tarefa(idtarefa):
+        flash("Tarefa reaberta para conclusão!")
+    else: 
+        flash("Não foi possível reabrir a tarefa...")
+    return redirect("/")
+
 
 @app.route("/excluir/<int:idtarefa>", methods=["GET", "POST"])
 def excluir(idtarefa):

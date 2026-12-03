@@ -11,5 +11,5 @@ CREATE TABLE tarefa (
     categoria VARCHAR(30) NOT NULL,
     dataPrazo DATE NOT NULL,
     prioridade ENUM('ALTA', 'MEDIA','BAIXA') NOT NULL,
-    status ENUM ('Pendente', 'Concluída', 'Não realizada') DEFAULT 'Pendente'
+    status ENUM ('Pendente', 'Concluída', 'Não realizada', 'Reabrir') DEFAULT 'Pendente'
 );
