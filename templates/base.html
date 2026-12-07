@@ -10,11 +10,12 @@
             theme: {
                 extend: {
                     colors: {
-                        turquoise: '#41D3BD',
-                        ivory: '#FFFFF2',
-                        orchid: '#791E94',
-                        peach: '#DE6449',
-                        cerulean: '#407899',
+                        cream: '#FFF4E6',
+                        sand: '#F5D9B8',
+                        amber: '#F2A65A',
+                        tangerine: '#E8743B',
+                        terracotta: '#B5472F',
+                        cocoa: '#5C3A2E',
                     }
                 }
             }
@@ -24,12 +25,12 @@
     <title>{% block tittle %} EsToDoList {% endblock %}</title>
 </head>
 
-<body class="bg-ivory text-orchid min-h-screen font-sans">
-    <header class="bg-orchid text-ivory">
+<body class="bg-cream text-cocoa min-h-screen font-sans">
+    <header class="bg-cocoa text-cream">
         <div class="max-w-5xl mx-auto px-4 py-4 flex items-center justify-between">
             <h1 class="text-xl md:text-3xl font-bold">EsToDoList</h1>
             {% if session.login %}
-                <a href="/logout" class="hover:text-turquoise">Sair</a>
+                <a href="/logout" class="hover:text-amber">Sair</a>
             {% endif %}
         </div>
     </header>
