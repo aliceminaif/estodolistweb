@@ -2,12 +2,11 @@
 {% block content %}
 
 <form action="/excluir/{{ tarefa.idtarefa }}" method="post"
-    class="max-w-sm mx-auto mt-10 bg-ehite rounded-xl shadow p-6 space-y-4">
-    <h2 class="text-xl font-bold">Deseja excluir essa tarefa?</h2>
-    <p>{{ tarefa.nome_tarefa }}</p>
-    <button type="submit" class="w-full bg-red-600 text-white rounded-lg p-3">Sim, excluir!</button>
-    <a href="/" class="block text-center underline">Cancelar</a>
+    class="max-w-sm mx-auto mt-10 bg-white rounded-xl shadow border border-sand p-6 space-y-4">
+    <h2 class="text-xl font-bold text-cocoa">Deseja excluir essa tarefa?</h2>
+    <p class="text-cocoa/70">{{ tarefa.nome_tarefa }}</p>
+    <button type="submit" class="w-full bg-terracotta text-white rounded-lg p-3 hover:bg-terracotta/80">Sim, excluir!</button>
+    <a href="/" class="block text-center underline text-cocoa hover:text-tangerine">Cancelar</a>
 </form>
 
 {% endblock %}
-
