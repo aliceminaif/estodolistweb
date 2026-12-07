@@ -1,17 +1,19 @@
-import mysql.connector
-from mysql.connector import Error 
+import os 
+import psycopg
+from psycopg import Error
+from psycopg.rows import dict_row
 
 def conectar():
-    try: 
+    try:
 
-        conexao = mysql.connector.connect(
-        host="localhost", #endereço
-        user="root", #usúario 
-        password="senai", #senha
-        database="estodolist" #database criado
+        conexao = psycopg.connect( 
+            os.environ["DATABASE_URL"],
+            row_factory=dict_row,
+            prepare_threshold=None,
+            connect_timeout=10,
         )
 
-        cursor = conexao.cursor(dictionary=True) #devolve no formato dict
+        cursor = conexao.cursor()
         #retorna duas informações: conexão e cursor
         return conexao, cursor 
     

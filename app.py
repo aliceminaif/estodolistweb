@@ -1,14 +1,22 @@
 
 from flask import Flask, render_template, request, session, redirect, flash
 from database import (consultar_tarefa, inserir_tarefa, buscar_tarefa, concluir_tarefa, alterar_tarefa, apagar_tarefa, reabrir_tarefa)
+import os 
 from datetime import date
+from dotenv import load_dotenv
 
-app = Flask(__name__)
-app.secret_key = "senai"  # Chave necessária para utilizar sessões
+load_dotenv() 
+app = Flask(__name__, static_folder="public", static_url_path="")
 
+app.secret_key = os.environ["SECRET_KEY"]
+ADM_EMAIL = os.environ["ADM_EMAIL"]
+ADM_SENHA = os.environ["ADM_SENHA"]
 
-ADM_EMAIL = "aliceminaif123@gmail.com"
-ADM_SENHA = "12345678"
+app.config.update(
+SESSION_COOKIE_HTTPONLY=True,
+SESSION_COOKIE_SAMESITE="Lax",
+SESSION_COOKIE_SECURE=os.environ.get("SESSION_COOKIE_SECURE") == "1",
+)
 
 CATEGORIAS = ["Escola", "Trabalho", "Projetos", "Pessoal", "Saúde", "Outros"]
 
